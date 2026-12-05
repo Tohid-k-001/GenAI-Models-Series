@@ -1,6 +1,6 @@
 from dotenv import load_dotenv
 from langchain_groq import ChatGroq
-from langchain_core.messages import AIMessage, SystemMessage, HumanMessage
+from langchain_core.messages import AIMessage, BaseMessage, HumanMessage, SystemMessage
 
 load_dotenv()
 
@@ -22,10 +22,9 @@ elif choice == 3:
 else:
     mode = "You are a helpful AI assistant."
 
-messages = [
+messages: list[BaseMessage] = [
     SystemMessage(content=mode)
 ]
-
 print("----------------- welcom type 0 to exit the application-----------------")
 while True:
     prompt = input("You : ")
