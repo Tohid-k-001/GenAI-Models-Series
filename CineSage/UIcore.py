@@ -4,14 +4,14 @@ from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel
 from typing import List, Optional
 from langchain_core.output_parsers import PydanticOutputParser
-from langchain_mistralai import ChatMistralAI
+from langchain_groq import ChatGroq
 
 # -------------------- Setup --------------------
 load_dotenv()
 
 @st.cache_resource
 def get_model():
-    return ChatMistralAI(model="mistral-small-2506")
+    return ChatGroq(model="openai/gpt-oss-120b", temperature=0.2)
 
 model = get_model()
 
